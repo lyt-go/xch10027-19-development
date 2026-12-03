@@ -67,6 +67,12 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
          '监测站点': '长江口站G7', '水温读数': '18.3℃', '盐度读数': '25.1psu',
          '溶解氧': '5.5mg/L', 'pH值': '7.75', '浊度': '25.3NTU', '监测时间': '2026-09-08',
          '备注说明': '冲淡水高浊度区'},
+        # R-T9 甲班领取 quality_q80 后已完成一次取样，实测须可在原提交中查到
+        {'id': 80, 'status': '已采集', 'pending': True, 'abnormal': False,
+         '样本编号': 'quality_q80', '赤潮派单号': 'R-T9',
+         '监测站点': '东海赤潮监控区北区段', '水温读数': '23.6℃', '盐度读数': '31.2psu',
+         '溶解氧': '5.1mg/L', 'pH值': '7.86', '浊度': '18.6NTU', '监测时间': '2026-12-03',
+         '备注说明': 'R-T9赤潮派单北区段回执实测，甲班一次取样完成'},
     ],
 
     "plankton_survey": [
@@ -182,6 +188,11 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
          '发生海域': '胶州湾', '优势藻种': '海洋原甲藻', '藻密度': '2500cells/mL',
          '影响面积': '25km²', '持续天数': '3', '记录人': '董赤潮',
          '发现日期': '2026-09-13', '备注说明': '新发现赤潮需持续关注'},
+        # R-T9 场景警情：回包中断时整轮派单尚无正式回执
+        {'id': 9, 'status': '已上报', 'pending': True, 'abnormal': False,
+         '发生海域': '东海赤潮监控区', '优势藻种': '东海原甲藻', '藻密度': '2100cells/mL',
+         '影响面积': '42km²', '持续天数': '2', '记录人': '值班员',
+         '发现日期': '2026-12-03', '备注说明': 'R-T9：派单到甲乙两班，回包中断待断线重发'},
     ],
 
     "meteorological_obs": [
@@ -412,5 +423,59 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
          '单位名称': '河海大学', '协作内容': '河口泥沙输运研究', '协作周期': '2026-2027',
          '联系人': '刘教授', '联系方式': '13800000008', '登记人': '周沉积',
          '协作状态': '协作中', '备注说明': '长江口泥沙动力联合研究'},
+    ],
+
+    # 赤潮派单：R-T9 初始场景——甲班已领 quality_q80 并完成一次取样，
+    # 乙班工单已创建但无人接手；回包中断，整轮尚无正式回执。
+    "red_tide_dispatch": [
+        {
+            'id': 1,
+            'alert_id': 9,
+            'dispatch_no': 'R-T9',
+            'status': '派单中',
+            'receipt_issued': False,
+            'retransmit_count': 0,
+            'created_at': '2026-12-03T08:30:00',
+            'events': [
+                {'at': '2026-12-03T08:30:00', 'action': '赤潮上报',
+                 'detail': '值班员上报警情R-T9，按巡查范围派单到甲班、乙班'},
+                {'at': '2026-12-03T08:42:00', 'action': '领取工单',
+                 'detail': '甲班领取北区段工单quality_q80'},
+                {'at': '2026-12-03T09:05:00', 'action': '提交实测',
+                 'detail': '甲班完成北区段采样quality_q80，实测已登记水质记录#80'},
+            ],
+            'segments': [
+                {
+                    'team': '甲班', 'patrol_scope': '北区段', 'written_off': False,
+                    'measurement': {
+                        'sample_no': 'quality_q80', 'quality_id': 80,
+                        'readings': {
+                            '监测站点': '东海赤潮监控区北区段',
+                            '水温读数': '23.6℃', '盐度读数': '31.2psu',
+                            '溶解氧': '5.1mg/L', 'pH值': '7.86', '浊度': '18.6NTU',
+                            '监测时间': '2026-12-03',
+                        },
+                        'submitted_by': '甲班', 'submitted_at': '2026-12-03T09:05:00',
+                    },
+                    'work_order': {
+                        'order_no': 'WO-RT9-甲班', 'sample_no': 'quality_q80',
+                        'patrol_scope': '北区段', 'owner_team': '甲班',
+                        'status': '已采样', 'claimed_by': '甲班',
+                        'claimed_at': '2026-12-03T08:42:00',
+                        'sampled_at': '2026-12-03T09:05:00', 'quality_id': 80,
+                    },
+                },
+                {
+                    'team': '乙班', 'patrol_scope': '南区段', 'written_off': False,
+                    'measurement': None,
+                    'work_order': {
+                        'order_no': 'WO-RT9-乙班', 'sample_no': 'quality_q90',
+                        'patrol_scope': '南区段', 'owner_team': '乙班',
+                        'status': '已创建', 'claimed_by': None,
+                        'claimed_at': None, 'sampled_at': None, 'quality_id': None,
+                    },
+                },
+            ],
+        },
     ],
 }

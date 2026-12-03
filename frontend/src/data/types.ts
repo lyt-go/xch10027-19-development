@@ -1,4 +1,43 @@
 /** 海洋监测数据看板、赤潮预警、站点地图等前端组件的类型定义 */
+export type ModuleMeta = {
+  key: string
+  name: string
+  entity: string
+  desc: string
+  fields: string[]
+  statuses: string[]
+  actions: string[]
+  hold: { action: string; match_field: string; source: string; source_status: string; message: string } | null
+  actionTargets: Record<string, string>
+  metrics: [string, string, string]
+}
+
+export type EntryRow = {
+  id: number | string
+  status: string
+  pending?: boolean
+  abnormal?: boolean
+  [key: string]: unknown
+}
+
+export type PageResult<T = EntryRow> = {
+  items: T[]
+  total: number
+  page: number
+  size: number
+}
+
+export type ActionResult = {
+  ok: boolean
+  message: string
+  entry?: EntryRow | null
+}
+
+export type OverviewResult = {
+  cards: { label: string; value: number }[]
+  modules: { name: string; created: number; pending: number; abnormal: number }[]
+}
+
 export type DashboardData = {
   system: string
   version: string
